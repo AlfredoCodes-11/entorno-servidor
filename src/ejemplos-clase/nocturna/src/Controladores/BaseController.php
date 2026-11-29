@@ -15,7 +15,7 @@
         private Environment $twig ;        
 
         /**
-         * Carga Twig apuntando a la carpeta de vistas.
+         *   <html 
          */
         public function __construct() 
         {
@@ -27,9 +27,8 @@
         }
 
         /**
-         * Pinta una plantilla Twig con los datos indicados.
-         * @param string $plantilla Nombre del archivo de la vista
-         * @param array $datos Variables disponibles en la plantilla
+         * @param string $plantilla
+         * @param array $datos
          * @return void
          */
         public function render(string $plantilla, array $datos = []): void

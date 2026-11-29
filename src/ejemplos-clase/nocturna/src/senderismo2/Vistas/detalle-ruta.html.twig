@@ -1,0 +1,43 @@
+{% extends "base.html.twig" %}
+
+{% block titulo %}Senderismo - {{ ruta ? ruta.nombre : "Ruta no encontrada" }}{% endblock %}
+
+{% block contenido %}
+
+    <a href="index.php" class="btn btn-outline-secondary mb-4">Volver a las rutas</a>
+
+    {% if ruta %}
+
+        <div class="card">
+            <div class="card-body p-4">
+                <h1 class="h3">{{ ruta.nombre }}</h1>
+                <p class="text-secondary">{{ ruta.localidad }}</p>
+
+                <table class="table mb-0">
+                    <tr>
+                        <th>Identificador</th>
+                        <td>{{ ruta.idRuta }}</td>
+                    </tr>
+                    <tr>
+                        <th>Distancia</th>
+                        <td>{{ ruta.distancia }} km</td>
+                    </tr>
+                    <tr>
+                        <th>Desnivel</th>
+                        <td>{{ ruta.desnivel }} m</td>
+                    </tr>
+                    <tr>
+                        <th>Dificultad</th>
+                        <td>{{ ruta.dificultad|capitalize }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-warning">La ruta que buscas no existe.</div>
+
+    {% endif %}
+
+{% endblock %}

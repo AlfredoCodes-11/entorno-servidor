@@ -1,7 +1,7 @@
 <?php
 
     /**
-     * Modelo de cliente. Pendiente de desarrollo.
+     * Modelo de cliente.
      * @author Antonio José Sánchez Bujaldón
      */
 

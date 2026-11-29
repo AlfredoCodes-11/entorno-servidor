@@ -8,9 +8,10 @@
     namespace Nocturna\Config ;
 
     /**
-     * Garantiza una única conexión PDO durante la petición.
-     * La clase guarda su propia instancia y la reutiliza.
+     * La clase DATABASE implementa un patrón SINGLETON que garantiza que siempre haya una única instancia
+     * de la clase. La clase DATABASE almacenará su propia instancia.
      */
+
     class Database 
     {
         private const string DATABASE_NAME = "nocturna" ;
@@ -19,11 +20,11 @@
 
         # Necesitaremos la librería PDO (PHP DATA OBJECT)
         # La implementación descansa sobre un objeto de clase PDO
-        private \PDO $pdo ;
+        private ?\PDO $pdo ;
         private static ?Database $instancia = null ;    // instancia de la clase Database
 
         /**
-         * Abre la conexión PDO con MySQL.
+         * @return
          */
         private function __construct()
         {
@@ -43,15 +44,15 @@
         }
 
         /**
-         * Cierra la conexión con la base de datos.
-         */
+         * Ceramos la conexión con la base de datos
+         */ 
         public function __destruct()
         {
-            $pdo = null ;
+            $this->pdo = null ;
         }
 
         /**
-         * Impide clonar la instancia.
+         * Bloqueamos el clonado del objeto
          * @return void
          */
         private function __clone()
@@ -60,8 +61,7 @@
 
 
         /**
-         * Devuelve la conexión activa, creándola si todavía no existe.
-         * @return \PDO Conexión con la base de datos
+         * @return PDO
          */
         public static function conexion() : \PDO
         {

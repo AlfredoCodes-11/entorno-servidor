@@ -1,7 +1,7 @@
 <?php
 
     /**
-     * Habitación del hotel: datos, precio de la estancia y presentación.
+     * Habitación del hotel.
      * @author Antonio José Sánchez Bujaldón
      */
 
@@ -11,7 +11,7 @@
     
     class Habitacion {
 
-        private int $idHabitacion ;
+        public readonly int $idHabitacion ;
         public readonly int $numero ;
         public private(set) string $nombre ;                 
         public Estado $estado = Estado::DISPONIBLE {
@@ -25,7 +25,7 @@
         // private int $estado ;
 
         /**
-         * Número máximo de huéspedes. No puede ser menor que 1.
+         * @var integer
          */
         public int $capacidad {
 
@@ -43,7 +43,7 @@
         }
 
         /**
-         * Precio por noche. No puede ser negativo.
+         * @var float
          */
         public float $precio {
 
@@ -64,15 +64,15 @@
                 
 
         /**
-         * Constructor vacío para poder hidratar el objeto desde la base de datos.
+         * Constructor vacío para solventar el problema de creación del objeto desde 
+         * la base de datos.
          */
         public function __construct() 
         {                     
         }
 
         /**
-         * Asigna el número de la habitación.
-         * @param int $numero Número de habitación
+         * @param integer $numero
          * @return void
          */
         public function setNumero(int $numero): void
@@ -81,8 +81,7 @@
         }
 
         /**
-         * Asigna el nombre de la habitación.
-         * @param string $nombre Nombre visible de la habitación
+         * @param string $nombre
          * @return void
          */
         public function setNombre(string $nombre): void
@@ -91,9 +90,7 @@
         }
 
         /**
-         * Calcula el importe de la estancia, sin IVA.
-         * @param int $noches Número de noches, al menos una
-         * @return float Importe total de la estancia
+         * @return float
          */
         public function calcularImporte(int $noches): float 
         {
@@ -104,9 +101,8 @@
             return $this->precio * $noches ;
         }
 
-        /**
-         * Devuelve la habitación como una tarjeta HTML.
-         * @return string Tarjeta con número, nombre, precio, capacidad y estado
+        /**        
+         * @return String
          */
         public function __toString() : string 
         {

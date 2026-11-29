@@ -1,0 +1,10 @@
+{
+    "require": {
+        "twig/twig": "^3.31"
+    },
+    "autoload": {
+        "psr-4": {
+            "Senderismo\\": "./"
+        }
+    }
+}

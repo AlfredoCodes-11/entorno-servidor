@@ -16,7 +16,6 @@
         private \PDO $pdo ;
 
         /**
-         * Obtiene la conexión PDO compartida.
          */
         public function __construct()
         {
@@ -24,36 +23,32 @@
         }
         
         /**
-         * Recupera todas las habitaciones de la base de datos.
-         * @return Habitacion[] Listado de habitaciones
+         * Recupera todas las habitaciones de la base de datos
+         * @return array
          */
         public function getAll(): array
         {            
             $resultado = $this->pdo->query("SELECT * FROM habitacion ;") ;
-
             return $resultado->fetchAll(\PDO::FETCH_CLASS, Habitacion::class) ;
         }
 
         /**
-         * Inserta una nueva habitación en la base de datos.
-         * @param Habitacion $habitacion Habitación a guardar
-         * @return bool true si se ha guardado
+         * Borramos una habitación de la base de datos
+         * @param integer $id
+         * @return void
          */
-        public function save(Habitacion $habitacion): bool
+        public function delete(int $id)
         {
-            # Usamos una sentencia preparada: los datos nunca se pegan directamente en el SQL
-            $resultado = $this->pdo->prepare(
-                "INSERT INTO habitacion (numero, nombre, capacidad, precio, estado) " .
-                "VALUES (:numero, :nombre, :capacidad, :precio, :estado)"
-            ) ;
+            # Creamos la plantilla de la sentencia SQL con los marcadores/etiquetas necesarios
+            $sql = "DELETE FROM habitacion WHERE idHabitacion = :id ;" ;
 
-            return $resultado->execute([
-                ":numero" => $habitacion->numero,
-                ":nombre" => $habitacion->nombre,
-                ":capacidad" => $habitacion->capacidad,
-                ":precio" => $habitacion->precio,
-                ":estado" => $habitacion->estado->value,
-            ]) ;
+            # preparamos la sentencia SQL y obtenemos un objeto de tipo PDOStatement
+            $smtp = $this->pdo->prepare($sql) ;
+
+            $smtp->bindValue(":id", $id, \PDO::PARAM_INT) ;
+            $smtp->execute() ;
+            #$smtp->execute([ ":id" => $id ]) ;
+            
         }
 
 

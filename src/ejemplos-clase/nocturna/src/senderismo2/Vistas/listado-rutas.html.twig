@@ -1,0 +1,53 @@
+{% extends "base.html.twig" %}
+
+{% block titulo %}Senderismo - Rutas{% endblock %}
+
+{% block contenido %}
+
+    <h1 class="h3 mb-4">Rutas disponibles</h1>
+
+    <form action="index.php" method="get" class="d-flex gap-2 mb-4">
+        <input type="hidden" name="accion" value="ruta-filtrar">
+
+        <select name="dificultad" class="form-select w-auto">
+            <option value="">Todas las dificultades</option>
+            <option value="baja" {{ dificultad == "baja" ? "selected" }}>Baja</option>
+            <option value="media" {{ dificultad == "media" ? "selected" }}>Media</option>
+            <option value="alta" {{ dificultad == "alta" ? "selected" }}>Alta</option>
+        </select>
+
+        <button type="submit" class="btn btn-senderismo">Filtrar</button>
+    </form>
+
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Localidad</th>
+                <th>Distancia</th>
+                <th>Desnivel</th>
+                <th>Dificultad</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ruta in rutas %}
+                <tr>
+                    <td>{{ ruta.nombre }}</td>
+                    <td>{{ ruta.localidad }}</td>
+                    <td>{{ ruta.distancia }} km</td>
+                    <td>{{ ruta.desnivel }} m</td>
+                    <td>{{ ruta.dificultad|capitalize }}</td>
+                    <td class="text-end">
+                        <a href="index.php?accion=ruta-ver&id={{ ruta.idRuta }}" class="btn btn-sm btn-outline-secondary">Ver ruta</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">No hay rutas disponibles.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
