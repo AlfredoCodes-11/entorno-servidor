@@ -1,0 +1,18 @@
+services:
+  php:
+    build: .
+    ports:
+      - "8082:80"
+    volumes:
+      - .:/var/www/html
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: refugio
+      MYSQL_USER: alumno
+      MYSQL_PASSWORD: alumno
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./refugio.sql:/docker-entrypoint-initdb.d/refugio.sql:ro

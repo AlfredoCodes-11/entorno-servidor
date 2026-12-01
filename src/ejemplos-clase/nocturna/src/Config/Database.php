@@ -61,7 +61,7 @@
 
 
         /**
-         * @return PDO
+         * @return \PDO
          */
         public static function conexion() : \PDO
         {

@@ -1,0 +1,44 @@
+{% extends "base.html.twig" %}
+
+{% block titulo %}Refugio - Inicio{% endblock %}
+
+{% block contenido %}
+
+    <h1 class="h3 mb-4">Estadísticas del refugio</h1>
+
+    <div class="row g-3">
+        <div class="col-md-3">
+            <div class="card text-center border-success">
+                <div class="card-body">
+                    <p class="display-5 fw-bold text-success mb-0">{{ disponibles }}</p>
+                    <p class="mb-0">Animales disponibles</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-warning">
+                <div class="card-body">
+                    <p class="display-5 fw-bold text-warning mb-0">{{ enAcogida }}</p>
+                    <p class="mb-0">Animales en acogida</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-secondary">
+                <div class="card-body">
+                    <p class="display-5 fw-bold text-secondary mb-0">{{ adoptados }}</p>
+                    <p class="mb-0">Animales adoptados</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-primary">
+                <div class="card-body">
+                    <p class="display-5 fw-bold text-primary mb-0">{{ pendientes }}</p>
+                    <p class="mb-0">Solicitudes pendientes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
